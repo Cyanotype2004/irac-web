@@ -16,7 +16,7 @@ export default function Login() {
     e.preventDefault();
     setError(''); setSuccessMsg('');
     try {
-      const response = await axios.post('http://localhost:3000/api/login', { username, password });
+      const response = await axios.post('/api/login', { username, password });
       if (response.data.success) {
         localStorage.setItem('user', JSON.stringify(response.data.user));
         navigate('/dashboard');
@@ -31,7 +31,7 @@ export default function Login() {
     e.preventDefault();
     setError(''); setSuccessMsg('');
     try {
-      const response = await axios.post('http://localhost:3000/api/register', { 
+      const response = await axios.post('/api/register', { 
         username, 
         password, 
         full_name: fullName 

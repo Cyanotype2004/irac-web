@@ -32,7 +32,7 @@ export default function Dashboard() {
     }
     setUser(JSON.parse(userData));
 
-    axios.get('http://localhost:3000/api/pests')
+    axios.get('/api/pests')
       .then(res => setPests(res.data))
       .catch(err => console.error('Error fetching pests:', err));
   }, [navigate]);
@@ -40,11 +40,11 @@ export default function Dashboard() {
   // 2. โหลดข้อมูลสถานะยาและประวัติ เมื่อมีการเลือกแมลง
   useEffect(() => {
     if (selectedPest && user) {
-      axios.get(`http://localhost:3000/api/moa-status/${user.user_id}/${selectedPest}`)
+      axios.get(`/api/moa-status/${user.user_id}/${selectedPest}`)
         .then(res => setMoaData(res.data))
         .catch(err => console.error(err));
 
-      axios.get(`http://localhost:3000/api/history/${user.user_id}/${selectedPest}`)
+      axios.get(`/api/history/${user.user_id}/${selectedPest}`)
         .then(res => setHistory(res.data))
         .catch(err => console.error(err));
     } else {
@@ -56,7 +56,7 @@ export default function Dashboard() {
   // 3. โหลดชื่อสามัญ เมื่อผู้ใช้เลือกกลุ่มยาในฟอร์ม
   useEffect(() => {
     if (selectedGroup) {
-      axios.get(`http://localhost:3000/api/active-ingredients/${selectedPest}/${selectedGroup}`)
+      axios.get(`/api/active-ingredients/${selectedPest}/${selectedGroup}`)
         .then(res => setActiveIngredients(res.data))
         .catch(err => console.error(err));
     } else {
@@ -68,7 +68,7 @@ export default function Dashboard() {
   // 4. โหลดยี่ห้อสินค้า เมื่อผู้ใช้เลือกชื่อสามัญ
   useEffect(() => {
     if (selectedAi) {
-      axios.get(`http://localhost:3000/api/products/${selectedAi}`)
+      axios.get(`/api/products/${selectedAi}`)
         .then(res => setProducts(res.data))
         .catch(err => console.error(err));
     } else {
@@ -87,7 +87,7 @@ export default function Dashboard() {
   const handleSaveRecord = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:3000/api/usage-history', {
+      await axios.post('/api/usage-history', {
         user_id: user.user_id,
         pest_id: selectedPest,
         p_id: selectedProduct,
